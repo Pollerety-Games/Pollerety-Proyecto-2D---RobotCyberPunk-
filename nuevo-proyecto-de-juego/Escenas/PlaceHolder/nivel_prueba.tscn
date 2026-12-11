@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c1tp7pqe622b5" path="res://icon.svg" id="1_e8ypa"]
 [ext_resource type="PackedScene" uid="uid://knrmhgrk7to" path="res://Escenas/Player/player.tscn" id="2_y7vyd"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_r1y1r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2bok1"]
 size = Vector2(598, 20)
@@ -22,3 +23,13 @@ shape = SubResource("RectangleShape2D_2bok1")
 
 [node name="Player" parent="." unique_id=1058828422 instance=ExtResource("2_y7vyd")]
 position = Vector2(423, 505)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2036433081]
+physics_interpolation_mode = 1
+top_level = true
+position = Vector2(423, 505)
+
+[node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=997621776]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("3_r1y1r")

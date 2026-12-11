@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://knrmhgrk7to"]
 
 [ext_resource type="Script" uid="uid://5ett0pwsrhtb" path="res://Scripts/Player/Player.gd" id="1_u4u6t"]
-[ext_resource type="Texture2D" uid="uid://dlnnpwcf8dfb5" path="res://Assets/placeHolder/player/player.png" id="2_rs2dv"]
 [ext_resource type="Script" uid="uid://c5lovy2ctxjt4" path="res://Scripts/Componentes/Componente de Movimiento/componente_movimiento.gd" id="3_kxdp4"]
+[ext_resource type="Script" uid="uid://dr37o8gkpyh4a" path="res://Scripts/Componentes/CameraComponent/camera_component.gd" id="4_dse7h"]
 [ext_resource type="Script" uid="uid://bohdxl2wsa4id" path="res://Scripts/Componentes/InputComponent/input_component.gd" id="4_kxdp4"]
-[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_cht7e"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="6_b4q5l"]
+[ext_resource type="Script" uid="uid://cyadaghppn411" path="res://Scripts/Componentes/AnimationComponent/animation_component.gd" id="7_3jy6a"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_w3hjt"]
 [ext_resource type="Texture2D" uid="uid://bq8jd78akr4rs" path="res://Assets/finales/Jump _ Salto/Jump4.png" id="8_28rwi"]
 [ext_resource type="Texture2D" uid="uid://cci01makt2b5q" path="res://Assets/finales/Jump _ Salto/Jump5.png" id="9_wngqx"]
@@ -20,12 +20,6 @@
 [ext_resource type="Texture2D" uid="uid://b64fr80cnp7ji" path="res://Assets/finales/Move _ Moverse/Move2.png" id="18_3jy6a"]
 [ext_resource type="Texture2D" uid="uid://bbi5glsq02r7h" path="res://Assets/finales/Move _ Moverse/Move3.png" id="19_escu2"]
 [ext_resource type="Texture2D" uid="uid://bplllgfxsda30" path="res://Assets/finales/Move _ Moverse/Move4.png" id="20_m68nx"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2bok1"]
-size = Vector2(64, 156)
-
-[sub_resource type="Resource" id="Resource_cht7e"]
-script = ExtResource("7_w3hjt")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2bok1"]
 animations = [{
@@ -89,45 +83,45 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2bok1"]
+size = Vector2(64, 156)
+
+[sub_resource type="Resource" id="Resource_cht7e"]
+script = ExtResource("7_w3hjt")
+
 [node name="Player" type="CharacterBody2D" unique_id=1058828422 groups=["player"]]
 script = ExtResource("1_u4u6t")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1165046484]
-position = Vector2(-4, 0)
-scale = Vector2(0.215, 0.215)
-texture = ExtResource("2_rs2dv")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=122624597]
+sprite_frames = SubResource("SpriteFrames_2bok1")
+animation = &"Idle"
 
 [node name="colision cuerpo" type="CollisionShape2D" parent="." unique_id=896742226]
 position = Vector2(11, 2)
 shape = SubResource("RectangleShape2D_2bok1")
 
+[node name="InputComponent" type="Node" parent="." unique_id=653565929]
+script = ExtResource("4_kxdp4")
+
 [node name="ComponenteMovimiento" type="Node" parent="." unique_id=1882293079 node_paths=PackedStringArray("body")]
 script = ExtResource("3_kxdp4")
 body = NodePath("..")
 
-[node name="InputComponent" type="Node" parent="." unique_id=653565929]
-script = ExtResource("4_kxdp4")
+[node name="CameraComponent" type="Node" parent="." unique_id=189218398 node_paths=PackedStringArray("body", "pcam", "animation_component")]
+script = ExtResource("4_dse7h")
+body = NodePath("..")
+pcam = NodePath("PhantomCamera2D")
+animation_component = NodePath("../AnimationComponent")
 
-[node name="ComponenteCamara" type="Node" parent="." unique_id=189218398]
-
-[node name="Camera2D" type="Camera2D" parent="ComponenteCamara" unique_id=771413464]
-physics_interpolation_mode = 1
-top_level = true
-
-[node name="PhantomCameraHost" type="Node" parent="ComponenteCamara/Camera2D" unique_id=1936806831]
-process_priority = 300
-process_physics_priority = 300
-script = ExtResource("5_cht7e")
-
-[node name="PhantomCamera2D" type="Node2D" parent="ComponenteCamara" unique_id=416909082 node_paths=PackedStringArray("follow_target")]
+[node name="PhantomCamera2D" type="Node2D" parent="CameraComponent" unique_id=416909082 node_paths=PackedStringArray("follow_target")]
 top_level = true
 script = ExtResource("6_b4q5l")
+priority = 1
 follow_mode = 2
 follow_target = NodePath("../..")
 tween_resource = SubResource("Resource_cht7e")
 
-[node name="ComponenteDeAnimacion" type="Node" parent="." unique_id=2084866857]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ComponenteDeAnimacion" unique_id=122624597]
-sprite_frames = SubResource("SpriteFrames_2bok1")
-animation = &"Walk"
+[node name="AnimationComponent" type="Node" parent="." unique_id=2084866857 node_paths=PackedStringArray("Miplayer", "sprite")]
+script = ExtResource("7_3jy6a")
+Miplayer = NodePath("..")
+sprite = NodePath("../AnimatedSprite2D")
