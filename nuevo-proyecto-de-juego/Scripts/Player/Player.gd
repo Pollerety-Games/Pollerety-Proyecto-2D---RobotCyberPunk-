@@ -1,8 +1,8 @@
 class_name Player
 extends CharacterBody2D
 
-@onready var input_component: InputComponent = $InputComponent
-@onready var movement_component: MovementComponent = $ComponenteMovimiento
+@onready var input_component: InputComponent = $Componentes/InputComponent
+@onready var movement_component: MovementComponent = $Componentes/ComponenteMovimiento
 
 func _ready() -> void:
 	# Conectamos la señal puntual del salto (solo se ejecuta al presionar el botón)

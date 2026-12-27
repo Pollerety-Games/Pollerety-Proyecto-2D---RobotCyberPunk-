@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://b64fr80cnp7ji" path="res://Assets/finales/Move _ Moverse/Move2.png" id="18_3jy6a"]
 [ext_resource type="Texture2D" uid="uid://bbi5glsq02r7h" path="res://Assets/finales/Move _ Moverse/Move3.png" id="19_escu2"]
 [ext_resource type="Texture2D" uid="uid://bplllgfxsda30" path="res://Assets/finales/Move _ Moverse/Move4.png" id="20_m68nx"]
+[ext_resource type="Script" uid="uid://dov1y5qbr6jej" path="res://Scripts/Componentes/CrafteoComponent/crafteo.gd" id="21_3jy6a"]
+[ext_resource type="Script" uid="uid://co5egt2min48j" path="res://Scripts/Componentes/inventario/inventario.gd" id="22_escu2"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2bok1"]
 animations = [{
@@ -100,28 +102,36 @@ animation = &"Idle"
 position = Vector2(11, 2)
 shape = SubResource("RectangleShape2D_2bok1")
 
-[node name="InputComponent" type="Node" parent="." unique_id=653565929]
+[node name="Componentes" type="Node" parent="." unique_id=647704766]
+
+[node name="InputComponent" type="Node" parent="Componentes" unique_id=653565929]
 script = ExtResource("4_kxdp4")
 
-[node name="ComponenteMovimiento" type="Node" parent="." unique_id=1882293079 node_paths=PackedStringArray("body")]
+[node name="ComponenteMovimiento" type="Node" parent="Componentes" unique_id=1882293079 node_paths=PackedStringArray("body")]
 script = ExtResource("3_kxdp4")
-body = NodePath("..")
+body = NodePath("../..")
 
-[node name="CameraComponent" type="Node" parent="." unique_id=189218398 node_paths=PackedStringArray("body", "pcam", "animation_component")]
+[node name="CameraComponent" type="Node" parent="Componentes" unique_id=189218398 node_paths=PackedStringArray("body", "pcam", "animation_component")]
 script = ExtResource("4_dse7h")
-body = NodePath("..")
+body = NodePath("../..")
 pcam = NodePath("PhantomCamera2D")
 animation_component = NodePath("../AnimationComponent")
 
-[node name="PhantomCamera2D" type="Node2D" parent="CameraComponent" unique_id=416909082 node_paths=PackedStringArray("follow_target")]
+[node name="PhantomCamera2D" type="Node2D" parent="Componentes/CameraComponent" unique_id=416909082 node_paths=PackedStringArray("follow_target")]
 top_level = true
 script = ExtResource("6_b4q5l")
 priority = 1
 follow_mode = 2
-follow_target = NodePath("../..")
+follow_target = NodePath("../../..")
 tween_resource = SubResource("Resource_cht7e")
 
-[node name="AnimationComponent" type="Node" parent="." unique_id=2084866857 node_paths=PackedStringArray("Miplayer", "sprite")]
+[node name="AnimationComponent" type="Node" parent="Componentes" unique_id=2084866857 node_paths=PackedStringArray("Miplayer", "sprite")]
 script = ExtResource("7_3jy6a")
-Miplayer = NodePath("..")
-sprite = NodePath("../AnimatedSprite2D")
+Miplayer = NodePath("../..")
+sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="CrafteoComponent" type="Node" parent="Componentes" unique_id=1689596465]
+script = ExtResource("21_3jy6a")
+
+[node name="InventarioComponent" type="Node" parent="Componentes" unique_id=864036741]
+script = ExtResource("22_escu2")
