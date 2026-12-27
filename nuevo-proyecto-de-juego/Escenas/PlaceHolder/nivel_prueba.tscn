@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://c1tp7pqe622b5" path="res://icon.svg" id="1_e8ypa"]
 [ext_resource type="PackedScene" uid="uid://knrmhgrk7to" path="res://Escenas/Player/player.tscn" id="2_y7vyd"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_r1y1r"]
+[ext_resource type="PackedScene" uid="uid://c45bg6obw3sty" path="res://Escenas/Item/item.tscn" id="4_of6o6"]
+[ext_resource type="Resource" uid="uid://d3f0sg0e3kdfb" path="res://Scripts/Resources/metal.tres" id="5_ie0qp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2bok1"]
 size = Vector2(598, 20)
@@ -33,3 +35,7 @@ position = Vector2(423, 505)
 process_priority = 300
 process_physics_priority = 300
 script = ExtResource("3_r1y1r")
+
+[node name="Item" parent="." unique_id=2092520539 instance=ExtResource("4_of6o6")]
+position = Vector2(713, 516)
+datos = ExtResource("5_ie0qp")

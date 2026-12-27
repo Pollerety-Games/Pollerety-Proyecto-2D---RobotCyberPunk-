@@ -11,11 +11,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ##########################################################
 func ralentizar_tiempo():
-	if lento == true:
-		lento = false
+	if lento == false:
+		lento = true
 		Engine.time_scale = ralentizacion_de_mundo
 		AudioServer.playback_speed_scale = Engine.time_scale
 	else:
-		lento = true
+		lento = false
 		Engine.time_scale = 1.0
 		AudioServer.playback_speed_scale = Engine.time_scale

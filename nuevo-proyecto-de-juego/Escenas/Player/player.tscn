@@ -86,7 +86,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2bok1"]
-size = Vector2(64, 156)
+size = Vector2(64, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_escu2"]
+size = Vector2(129, 157)
 
 [sub_resource type="Resource" id="Resource_cht7e"]
 script = ExtResource("7_w3hjt")
@@ -99,8 +102,14 @@ sprite_frames = SubResource("SpriteFrames_2bok1")
 animation = &"Idle"
 
 [node name="colision cuerpo" type="CollisionShape2D" parent="." unique_id=896742226]
-position = Vector2(11, 2)
+position = Vector2(11, -4)
 shape = SubResource("RectangleShape2D_2bok1")
+
+[node name="colision objetos" type="Area2D" parent="." unique_id=1755562946]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="colision objetos" unique_id=411198870]
+position = Vector2(7.5, -10.5)
+shape = SubResource("RectangleShape2D_escu2")
 
 [node name="Componentes" type="Node" parent="." unique_id=647704766]
 
@@ -135,3 +144,5 @@ script = ExtResource("21_3jy6a")
 
 [node name="InventarioComponent" type="Node" parent="Componentes" unique_id=864036741]
 script = ExtResource("22_escu2")
+
+[connection signal="area_entered" from="colision objetos" to="Componentes/InventarioComponent" method="_on_colision_objetos_area_entered"]
