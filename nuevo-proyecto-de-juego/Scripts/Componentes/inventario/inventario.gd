@@ -16,10 +16,13 @@ func _ready() -> void:
 		slots.append(Slot.new())
 
 func _on_colision_objetos_area_entered(area: Area2D) -> void:
-	if area is Item:
-		print("waos")
+	if not area is Item:
+		return
+	var item := area as Item
+	if add_item(item.datos):
+		item.queue_free()
 	else:
-		print("?¿")
+		print("Inventario lleno")
 
 
 func add_item(datos: ItemData) -> bool:
