@@ -144,7 +144,7 @@ script = ExtResource("21_3jy6a")
 
 [node name="InventarioComponent" type="Node" parent="Componentes" unique_id=864036741]
 script = ExtResource("22_escu2")
-max_slots = 2
-max_stack = 5
+max_slots = 10
+max_stack = 1
 
 [connection signal="area_entered" from="colision objetos" to="Componentes/InventarioComponent" method="_on_colision_objetos_area_entered"]

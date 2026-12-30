@@ -1,6 +1,8 @@
 extends Node
 #script del inventario
 
+signal inventario_cambiado(slots: Array[Slot])
+
 class Slot:
 	var datos: ItemData = null  # null = slot vacío
 	var cantidad: int = 0
@@ -21,6 +23,7 @@ func _on_colision_objetos_area_entered(area: Area2D) -> void:
 	var item := area as Item
 	if add_item(item.datos):
 		item.queue_free()
+		inventario_cambiado.emit(slots)
 	else:
 		print("Inventario lleno")
 
