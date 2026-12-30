@@ -1,4 +1,4 @@
-class_name item extends Area2D
+class_name Item extends Area2D
 
 @export var datos: ItemData
 @onready var sprite_2d: Sprite2D = $Sprite2D
